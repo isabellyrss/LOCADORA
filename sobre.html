@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Locadora Exemplo — Sobre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Reusar header via copy/paste ou server-side include -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-mark">LE</div>
+        <div class="brand-text">
+          <h1>Locadora Exemplo</h1>
+          <p>Confiança, conforto e preço justo</p>
+        </div>
+      </a>
+      <button id="navToggle2" class="nav-toggle" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="siteNav2">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sobre.html" class="active">Sobre</a></li>
+          <li><a href="frota.html">Frota</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="reservas.html">Reservas</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <h2>Quem somos</h2>
+      <p>Fundada para oferecer mobilidade com segurança e transparência. Nossa missão é facilitar sua jornada com veículos modernos e atendimento humano.</p>
+    </section>
+
+    <section class="values-grid">
+      <div class="value-card">
+        <h3>Missão</h3>
+        <p>Prover soluções de mobilidade que conectem pessoas e destinos com conforto e responsabilidade.</p>
+      </div>
+      <div class="value-card">
+        <h3>Visão</h3>
+        <p>Ser referência regional em qualidade de frota e experiência do cliente.</p>
+      </div>
+      <div class="value-card">
+        <h3>Valores</h3>
+        <p>Segurança; Transparência; Respeito; Sustentabilidade.</p>
+      </div>
+    </section>
+
+    <section class="team">
+      <h3>Equipe</h3>
+      <div class="team-grid">
+        <div class="team-member">
+          <img src="assets/images/team1.jpg" alt="Equipe">
+          <h4>Ana Costa</h4>
+          <p>Diretora</p>
+        </div>
+        <div class="team-member">
+          <img src="assets/images/team2.jpg" alt="Equipe">
+          <h4>Bruno Lima</h4>
+          <p>Operações</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Locadora Exemplo</h4>
+        <p>Av. Principal, 123 • Curitiba • PR</p>
+        <p><strong>Telefone</strong> (41) 99999-9999</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul class="footer-links">
+          <li><a href="frota.html">Frota</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <form id="newsletterForm2" class="newsletter">
+          <input type="email" name="email" placeholder="Seu e-mail" required>
+          <button class="btn btn-primary" type="submit">Inscrever</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year2"></span> Locadora Exemplo. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="modal2" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-labelledby="modalTitle2">
+      <button class="modal-close" aria-label="Fechar">&times;</button>
+      <h3 id="modalTitle2">Aviso</h3>
+      <p id="modalMessage2"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline modal-dismiss">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

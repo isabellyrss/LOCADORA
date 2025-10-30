@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Locadora Exemplo — Frota</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-mark">LE</div>
+        <div class="brand-text">
+          <h1>Locadora Exemplo</h1>
+          <p>Confiança, conforto e preço justo</p>
+        </div>
+      </a>
+      <button id="navToggle3" class="nav-toggle" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="siteNav3">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="frota.html" class="active">Frota</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="reservas.html">Reservas</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <h2>Nossa Frota</h2>
+      <p>Escolha entre compactos, SUV, utilitários e executivos. Filtre por preço, tipo e disponibilidade.</p>
+    </section>
+
+    <aside class="filters">
+      <h4>Filtrar</h4>
+      <label>Tipo
+        <select id="filterType">
+          <option value="all">Todos</option>
+          <option value="compact">Compacto</option>
+          <option value="suv">SUV</option>
+          <option value="executive">Executivo</option>
+        </select>
+      </label>
+
+      <label>Preço máximo (R$)
+        <input type="range" id="filterPrice" min="50" max="1000" step="10" value="1000">
+        <div class="range-value">Até R$ <span id="priceValue">1000</span></div>
+      </label>
+
+      <label>
+        <input type="checkbox" id="filterAvailable" checked> Somente disponíveis
+      </label>
+    </aside>
+
+    <section class="fleet-grid" id="fleetGrid">
+      <!-- Cards gerados por JS -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Locadora Exemplo</h4>
+        <p>Av. Principal, 123 • Curitiba • PR</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year3"></span> Locadora Exemplo. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Dados de exemplo; no projeto real busque de API
+    const vehicles = [
+      { id:1, name:'Compact A', type:'compact', price:120, img:'assets/images/car1.jpg', available:true, desc:'Econômico, ideal para cidade' },
+      { id:2, name:'SUV X', type:'suv', price:280, img:'assets/images/car2.jpg', available:true, desc:'Espaçoso e confortável' },
+      { id:3, name:'Executivo Z', type:'executive', price:420, img:'assets/images/car3.jpg', available:false, desc:'Luxo e performance' },
+      { id:4, name:'Compact B', type:'compact', price:140, img:'assets/images/car4.jpg', available:true, desc:'Compacto e econômico' },
+      { id:5, name:'SUV Y', type:'suv', price:310, img:'assets/images/car5.jpg', available:true, desc:'Perfeito para família' }
+    ];
+
+    // Funções de render e filtros
+    function createCard(v){
+      return `
+        <article class="car-card" data-type="${v.type}" data-price="${v.price}" data-available="${v.available}">
+          <div class="car-media" style="background-image:url('${v.img}')"></div>
+          <div class="car-body">
+            <h4>${v.name}</h4>
+            <p class="muted">${v.desc}</p>
+            <div class="car-meta">
+              <span class="price">R$ ${v.price}/dia</span>
+              <span class="status ${v.available ? 'available' : 'unavailable'}">${v.available ? 'Disponível' : 'Indisponível'}</span>
+            </div>
+            <div class="car-actions">
+              <a href="reservas.html?car=${v.id}" class="btn btn-primary ${v.available ? '' : 'disabled'}">Reservar</a>
+              <button class="btn btn-outline view-details" data-id="${v.id}">Ver</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFleet(list){
+      const grid = document.getElementById('fleetGrid');
+      grid.innerHTML = list.map(createCard).join('');
+      // adicionar evento nos botões ver
+      document.querySelectorAll('.view-details').forEach(btn=>{
+        btn.addEventListener('click', e=>{
+          const id = e.currentTarget.dataset.id;
+          const v = vehicles.find(x=>x.id==id);
+          const m = document.getElementById('modal');
+          if(m){
+            document.getElementById('modalMessage').textContent = `${v.name} — ${v.desc} Preço: R$ ${v.price}/dia. ${v.available ? 'Disponível' : 'Indisponível'}.`;
+            m.classList.add('open');
+            m.setAttribute('aria-hidden','false');
+          } else {
+            alert(`${v.name} — ${v.desc}`);
+          }
+        });
+      });
+    }
+
+    function applyFilters(){
+      const type = document.getElementById('filterType').value;
+      const price = Number(document.getElementById('filterPrice').value);
+      const avail = document.getElementById('filterAvailable').checked;
+      const filtered = vehicles.filter(v=>{
+        if(type !== 'all' && v.type !== type) return false;
+        if(v.price > price) return false;
+        if(avail && !v.available) return false;
+        return true;
+      });
+      renderFleet(filtered);
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+      // inserir modal global se não existir
+      if(!document.getElementById('modal')){
+        const modal = document.createElement('div');
+        modal.id='modal';
+        modal.className='modal';
+        modal.innerHTML = `<div class="modal-content"><button class="modal-close" aria-label="Fechar">&times;</button><h3 id="modalTitle">Detalhes</h3><p id="modalMessage"></p><div class="modal-actions"><button class="btn btn-outline modal-dismiss">Fechar</button></div></div>`;
+        document.body.appendChild(modal);
+      }
+
+      document.getElementById('filterPrice').addEventListener('input', e=>{
+        document.getElementById('priceValue').textContent = e.target.value;
+      });
+
+      document.getElementById('filterType').addEventListener('change', applyFilters);
+      document.getElementById('filterPrice').addEventListener('input', applyFilters);
+      document.getElementById('filterAvailable').addEventListener('change', applyFilters);
+
+      renderFleet(vehicles);
+    });
+  </script>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

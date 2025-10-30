@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Locadora Exemplo — Contato</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-mark">LE</div>
+        <div class="brand-text">
+          <h1>Locadora Exemplo</h1>
+          <p>Confiança, conforto e preço justo</p>
+        </div>
+      </a>
+      <button id="navToggle6" class="nav-toggle" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="siteNav6">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="frota.html">Frota</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="reservas.html">Reservas</a></li>
+          <li><a href="contato.html" class="active">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <h2>Fale conosco</h2>
+      <p>Preencha o formulário ou venha nos visitar.</p>
+    </section>
+
+    <section class="contact-grid">
+      <form id="contactForm" class="contact-form">
+        <label>Nome
+          <input type="text" name="name" required>
+        </label>
+        <label>E-mail
+          <input type="email" name="email" required>
+        </label>
+        <label>Mensagem
+          <textarea name="message" rows="6" required></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Enviar</button>
+          <button class="btn btn-outline" type="reset">Limpar</button>
+        </div>
+      </form>
+
+      <aside class="contact-info">
+        <h4>Endereço</h4>
+        <p>Av. Principal, 123 • Curitiba • PR</p>
+        <h4>Horário</h4>
+        <p>Seg-Sex 08:00–18:00 • Sáb 09:00–13:00</p>
+        <h4>Telefone</h4>
+        <p>(41) 99999-9999</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Locadora Exemplo</h4>
+        <p>Av. Principal, 123 • Curitiba • PR</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year6"></span> Locadora Exemplo. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', e=>{
+        e.preventDefault();
+        const name = form.name.value.trim();
+        if(name.length < 2){
+          showModal('Erro', 'Informe um nome válido.');
+          return;
+        }
+        showModal('Mensagem enviada', 'Obrigado por entrar em contato. Responderemos em até 48h.');
+        form.reset();
+      });
+    });
+
+    function showModal(title, message){
+      const modal = document.getElementById('modal') || createModal();
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    function createModal(){
+      const modal = document.createElement('div');
+      modal.id='modal';
+      modal.className='modal open';
+      modal.innerHTML = `<div class="modal-content" role="dialog"><button class="modal-close" aria-label="Fechar">&times;</button><h3 id="modalTitle"></h3><p id="modalMessage"></p><div class="modal-actions"><button class="btn btn-outline modal-dismiss">Fechar</button></div></div>`;
+      document.body.appendChild(modal);
+      return modal;
+    }
+  </script>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

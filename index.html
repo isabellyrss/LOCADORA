@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Locadora Santos — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-mark">LE</div>
+        <div class="brand-text">
+          <h1>Locadora Santos</h1>
+          <p>Confiança, conforto e preço justo</p>
+        </div>
+      </a>
+
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="frota.html">Frota</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="reservas.html">Reservas</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <h2>Alugue o carro certo para cada momento</h2>
+          <p>Frota nova, atendimento 24/7 e planos flexíveis para dias, fim de semana e longas temporadas.</p>
+          <div class="hero-actions">
+            <a href="frota.html" class="btn btn-primary">Ver Frota</a>
+            <a href="reservas.html" class="btn btn-outline">Fazer Reserva</a>
+          </div>
+          <ul class="trust-list">
+            <li>Seguro completo</li>
+            <li>Suporte 24h</li>
+            <li>Retirada rápida</li>
+          </ul>
+        </div>
+        <div class="hero-right">
+          <div class="carousel" id="homeCarousel" aria-roledescription="carousel">
+            <div class="slide active" style="background-image:url('assets/images/hero1.jpg')"></div>
+            <div class="slide" style="background-image:url('assets/images/hero2.jpg')"></div>
+            <div class="slide" style="background-image:url('assets/images/hero3.jpg')"></div>
+            <button class="carousel-prev" aria-label="Anterior">&lsaquo;</button>
+            <button class="carousel-next" aria-label="Próximo">&rsaquo;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features container">
+      <div class="feature">
+        <img src="assets/images/icon1.svg" alt="">
+        <h3>Atendimento 24/7</h3>
+        <p>Equipe pronta para qualquer emergência ou alteração de reserva.</p>
+      </div>
+      <div class="feature">
+        <img src="assets/images/icon2.svg" alt="">
+        <h3>Processo simplificado</h3>
+        <p>Reserva online em minutos com confirmação imediata.</p>
+      </div>
+      <div class="feature">
+        <img src="assets/images/icon3.svg" alt="">
+        <h3>Frota premium</h3>
+        <p>Veículos revisados e higienizados entre cada locação.</p>
+      </div>
+    </section>
+
+    <section class="cta container cta-card">
+      <div>
+        <h3>Pronto para dirigir hoje?</h3>
+        <p>Reserve online e garanta condições especiais para primeiros clientes.</p>
+      </div>
+      <div>
+        <a href="reservas.html" class="btn btn-gold">Reserve Agora</a>
+      </div>
+    </section>
+
+    <section class="testimonials container">
+      <h3>O que dizem sobre nós</h3>
+      <div class="testi-grid">
+        <blockquote>
+          <p>"Excelente atendimento e carro impecável. Recomendo!"</p>
+          <cite>Mariana S.</cite>
+        </blockquote>
+        <blockquote>
+          <p>"Retirada rápida, preço justo e pessoal atencioso."</p>
+          <cite>Lucas P.</cite>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Locadora Santos</h4>
+        <p>Av. Principal, 123 • Arapongas • PR</p>
+        <p><strong>Telefone</strong> (41) 99999-9999</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul class="footer-links">
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="frota.html">Frota</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <form id="newsletterForm" class="newsletter">
+          <input type="email" name="email" placeholder="Seu e-mail" required>
+          <button class="btn btn-primary" type="submit">Inscrever</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Locadora Santos. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-labelledby="modalTitle">
+      <button class="modal-close" aria-label="Fechar">&times;</button>
+      <h3 id="modalTitle">Confirmação</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline modal-dismiss">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

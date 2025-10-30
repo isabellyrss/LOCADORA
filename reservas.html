@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Locadora Exemplo — Reservas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="logo-mark">LE</div>
+        <div class="brand-text">
+          <h1>Locadora Exemplo</h1>
+          <p>Confiança, conforto e preço justo</p>
+        </div>
+      </a>
+      <button id="navToggle5" class="nav-toggle" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="siteNav5">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="frota.html">Frota</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="reservas.html" class="active">Reservas</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <h2>Faça sua Reserva</h2>
+      <p>Preencha o formulário abaixo. Você receberá confirmação por e-mail após validação.</p>
+    </section>
+
+    <section class="reservation-grid">
+      <form id="reservationForm" class="reservation-form">
+        <label>Nome completo
+          <input type="text" name="name" required>
+        </label>
+
+        <label>E-mail
+          <input type="email" name="email" required>
+        </label>
+
+        <label>Telefone
+          <input type="tel" name="phone" required>
+        </label>
+
+        <label>Carro desejado
+          <select name="carId" id="carSelect">
+            <option value="">Selecione</option>
+          </select>
+        </label>
+
+        <label>Data de retirada
+          <input type="date" name="startDate" required>
+        </label>
+
+        <label>Data de devolução
+          <input type="date" name="endDate" required>
+        </label>
+
+        <label>Extras
+          <div class="checkboxes">
+            <label><input type="checkbox" name="extras" value="gps"> GPS</label>
+            <label><input type="checkbox" name="extras" value="babyseat"> Cadeirinha</label>
+            <label><input type="checkbox" name="extras" value="insurance"> Seguro adicional</label>
+          </div>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Enviar reserva</button>
+          <button class="btn btn-outline" type="reset">Limpar</button>
+        </div>
+      </form>
+
+      <aside class="reservation-summary">
+        <h4>Resumo</h4>
+        <div id="summaryContent">Escolha um carro e as datas para ver o resumo.</div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Locadora Exemplo</h4>
+        <p>Av. Principal, 123 • Curitiba • PR</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year5"></span> Locadora Exemplo. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mesmos dados da frota
+    const vehicles = [
+      { id:1, name:'Compact A', price:120, available:true },
+      { id:2, name:'SUV X', price:280, available:true },
+      { id:3, name:'Executivo Z', price:420, available:false },
+      { id:4, name:'Compact B', price:140, available:true },
+      { id:5, name:'SUV Y', price:310, available:true }
+    ];
+
+    function populateCars(){
+      const sel = document.getElementById('carSelect');
+      vehicles.forEach(v=>{
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = `${v.name} — R$ ${v.price}/dia ${v.available ? '' : ' (Indisponível)'}`;
+        if(!v.available) opt.disabled = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function calcDays(s,e){
+      const sd = new Date(s);
+      const ed = new Date(e);
+      const diff = (ed - sd) / (1000*60*60*24);
+      return diff > 0 ? diff : 0;
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+      populateCars();
+
+      const form = document.getElementById('reservationForm');
+      const summary = document.getElementById('summaryContent');
+
+      form.addEventListener('input', ()=>{
+        const carId = Number(form.carId.value);
+        const car = vehicles.find(v=>v.id===carId);
+        const days = calcDays(form.startDate.value, form.endDate.value);
+        const extras = Array.from(form.querySelectorAll('input[name="extras"]:checked')).map(e=>e.value);
+        if(!car || days<=0){
+          summary.innerHTML = 'Escolha um carro e datas válidas.';
+          return;
+        }
+        const extrasCost = extras.includes('insurance') ? 30*days : 0;
+        const total = (car.price * days) + extrasCost;
+        summary.innerHTML = `<p><strong>Carro</strong>: ${car.name}</p><p><strong>Duração</strong>: ${days} dia(s)</p><p><strong>Extras</strong>: ${extras.join(', ') || 'Nenhum'}</p><p><strong>Total estimado</strong>: R$ ${total}</p>`;
+      });
+
+      form.addEventListener('submit', e=>{
+        e.preventDefault();
+        // Validação extra
+        const name = form.name.value.trim();
+        if(name.length < 3){
+          showModal('Erro', 'Informe um nome válido com pelo menos 3 caracteres.');
+          return;
+        }
+        // Simular envio
+        showModal('Reserva enviada', 'Sua solicitação foi registrada. Em breve confirmaremos por e-mail.');
+        form.reset();
+        summary.innerHTML = 'Escolha um carro e datas válidas.';
+      });
+    });
+
+    function showModal(title, message){
+      const modal = document.getElementById('modal') || createModal();
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    function createModal(){
+      const modal = document.createElement('div');
+      modal.id='modal';
+      modal.className='modal open';
+      modal.innerHTML = `<div class="modal-content" role="dialog"><button class="modal-close" aria-label="Fechar">&times;</button><h3 id="modalTitle"></h3><p id="modalMessage"></p><div class="modal-actions"><button class="btn btn-outline modal-dismiss">Fechar</button></div></div>`;
+      document.body.appendChild(modal);
+      return modal;
+    }
+  </script>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
